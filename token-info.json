@@ -1,0 +1,14 @@
+{
+"name": "FLAG",
+"symbol": "FLAG",
+"blockchain": "TON",
+"network": "TON Mainnet",
+"type": "Community Token",
+"description": "A community-driven digital token built on TON Blockchain.",
+"utility": [
+"Community rewards",
+"NFT ecosystem",
+"Digital participation"
+],
+"status": "Early Development"
+}
