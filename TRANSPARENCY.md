@@ -1,25 +1,47 @@
-# FLAG TOKEN – TRANSPARENCY
+# FLAG — Transparency & Public Facts
 
-## Official Token
-Name: FLAG
-Network: TON
+Last reviewed: 2026-12-13
 
-## Total Supply
-1,000,000,000 FLAG
+This page separates currently published project information from plans that still require proof or implementation.
 
-## Planned Community Allocation
-100,000,000 FLAG
+## Public project identifiers
 
-## Remaining Supply
-900,000,000 FLAG
+- Project name: FLAG
+- Symbol: FLAG
+- Network: TON Mainnet
+- Contract address: `EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY`
+- GitHub: https://github.com/majidmonfared1975-netizen/FLAG
+- Website: https://majidmonfared1975-netizen.github.io/FLAG/
+- Telegram: https://t.me/PRIZE_OF_FLAG
+- Contract explorer: https://tonviewer.com/EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY
 
-## Official Contract
-EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY
+## Supply statements
 
-## Public Information
-All future token distributions, liquidity decisions and project updates should be announced transparently.
+The project's published documents state a total supply of 1,000,000,000 FLAG and a planned community allocation of 100,000,000 FLAG (10%). These are project-published figures. Readers should verify actual on-chain supply, minting permissions, wallet balances, and transfers using the contract and a TON explorer.
 
-## Important
-Planned allocations are not proof of locked or reserved tokens.
+No circulating-supply figure is asserted here. No claim is made that the planned community allocation has already been fully distributed.
 
-No guaranteed profit or price increase is promised.
+## Development and utility
+
+The project is in an early development stage. Community rewards, NFT ecosystem integration, and digital participation are roadmap concepts. They must not be interpreted as live functionality, guaranteed benefits, or an entitlement to tokens.
+
+## Markets and liquidity
+
+This repository does not certify any exchange listing, active market, trading volume, market depth, or liquidity amount. Any future market/pool reference should include its direct DEX pair URL and independently verifiable on-chain data. Trading activity should never be fabricated or artificially inflated.
+
+## Team and contact
+
+The public Telegram community is linked above. A named public project representative and a dedicated monitored contact address have not yet been published in this document. This should be completed only with contact details the project owner intends to make public.
+
+## Updates
+
+Changes to contract details, supply, allocation, token metadata, liquidity, markets, team/contact, or project status should be dated and supported with direct public evidence. Correct outdated statements promptly and keep the website, repository, metadata, and community channels consistent.
+
+## Safety and risk
+
+FLAG is an early-stage, high-risk digital asset. No profit, price increase, liquidity, listing, airdrop, or future utility is guaranteed. Never share seed phrases or private keys. Beware of people claiming they can guarantee verification or a listing in exchange for payment.
+
+## Official listing guidance
+
+- CoinMarketCap criteria: https://support.coinmarketcap.com/hc/en-us/articles/360043659351-Listings-Criteria
+- CoinGecko methodology and listing criteria: https://www.coingecko.com/en/methodology
