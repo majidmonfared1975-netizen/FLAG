@@ -25,7 +25,8 @@ This document records public, verifiable facts and remaining work. It is not a c
 - [x] Distribution, security, roadmap, FAQ, and transparency documents.
 - [x] Public Telegram community link.
 - [x] Automated GitHub Actions checks for JSON validity and local website links.
-- [ ] Official logo image committed to `assets/` and linked consistently.
+- [x] Added `assets/FLAG-logo.svg` as a repository-hosted SVG reference to the confirmed official ImgBB logo.
+- [ ] Original logo PNG binary still needs to be committed to `assets/FLAG-logo.png`; the SVG references the externally hosted PNG and is not a self-contained copy.
 - [ ] Verify and publish the official Jetton metadata URI and image URL.
 - [ ] Publish a public team/contact identity and a monitored contact method.
 - [ ] Publish dated, evidence-backed project updates and working product/demo evidence.
@@ -53,7 +54,7 @@ Official guidance:
 
 ## Outstanding evidence needed from the project owner
 
-- Commit the original logo binary to `assets/FLAG-logo.png`. The website, README, and metadata currently reference the original externally hosted image; the binary is not yet stored in this repository.
+- The original logo PNG binary is not yet stored in this repository. `assets/FLAG-logo.svg` is a lightweight wrapper that references the confirmed external PNG; it depends on ImgBB remaining available. To make the logo fully self-hosted, commit the original binary as `assets/FLAG-logo.png`.
 - Confirmation of official website URL and any additional official social accounts.
 - Verified details of the liquidity pool and current DEX pair, if active.
 - Confirmed supply and distribution evidence from the TON explorer.
