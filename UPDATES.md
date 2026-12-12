@@ -18,6 +18,8 @@
 - [ ] Liquidity planning
 - [ ] Public trading launch
 - [ ] Store the original logo image file directly in the repository (currently externally hosted)
+- [x] Prepare draft metadata and instructions for the official TON asset registry submission
+- [ ] Submit the draft to tonkeeper/ton-assets and await maintainer review
 
 ## Official Contract
 
