@@ -37,6 +37,7 @@ FLAG is an independent, community-driven token project on The Open Network (TON)
 - [Transparency](TRANSPARENCY.md)
 - [Listing readiness and evidence checklist](LISTING_READINESS.md)
 - [TON asset registry submission guide](TON_ASSETS_SUBMISSION.md)
+- [Network and contract information](NETWORK.md)
 
 ## Important risk notice
 
