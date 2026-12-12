@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-12-13
 
-This page separates currently published project information from plans that still require proof or implementation.
+This page separates currently published project information, owner-reported activity, and plans that still require proof or implementation.
 
 ## Public project identifiers
 
@@ -19,11 +19,17 @@ This page separates currently published project information from plans that stil
 
 The project's published documents state a total supply of 1,000,000,000 FLAG and a planned community allocation of 100,000,000 FLAG (10%). These are project-published figures. Readers should verify actual on-chain supply, minting permissions, wallet balances, and transfers using the contract and a TON explorer.
 
-No circulating-supply figure is asserted here. No claim is made that the planned community allocation has already been fully distributed.
+No circulating-supply figure is asserted here. The community rewards described below are not a claim that the full planned community allocation has been distributed.
+
+## Owner-reported community rewards
+
+The project owner reports that approximately 1,000,000 FLAG has been distributed to around 30 recipients. The reported recipients include comparatively large holders of FLAG METAVERSE LAND NFTs and people who newly purchased NFTs from the collection.
+
+These are approximate, owner-reported figures and have not yet been independently reconciled against a published list of on-chain transactions. This record does not imply that every NFT holder or buyer is automatically entitled to receive FLAG, nor that an ongoing reward schedule is guaranteed. Transaction hashes and recipient-level amounts should be added when available, with personal information kept private.
 
 ## Development and utility
 
-The project is in an early development stage. Community rewards, NFT ecosystem integration, and digital participation are roadmap concepts. They must not be interpreted as live functionality, guaranteed benefits, or an entitlement to tokens.
+The project is in an early development stage. Further community rewards and NFT ecosystem integration remain subject to documented rules and implementation. They must not be interpreted as live platform functionality, guaranteed benefits, or an entitlement to tokens.
 
 ## Markets and liquidity
 
