@@ -24,6 +24,7 @@ This document records public, verifiable facts and remaining work. It is not a c
 - [x] Whitepaper and token information documents.
 - [x] Distribution, security, roadmap, FAQ, and transparency documents.
 - [x] Public Telegram community link.
+- [x] Automated GitHub Actions checks for JSON validity and local website links.
 - [ ] Official logo image committed to `assets/` and linked consistently.
 - [ ] Verify and publish the official Jetton metadata URI and image URL.
 - [ ] Publish a public team/contact identity and a monitored contact method.
@@ -52,7 +53,7 @@ Official guidance:
 
 ## Outstanding evidence needed from the project owner
 
-- Original logo file suitable for a square token icon.
+- Commit the original logo binary to `assets/FLAG-logo.png`. The website, README, and metadata currently reference the original externally hosted image; the binary is not yet stored in this repository.
 - Confirmation of official website URL and any additional official social accounts.
 - Verified details of the liquidity pool and current DEX pair, if active.
 - Confirmed supply and distribution evidence from the TON explorer.
