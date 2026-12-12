@@ -59,3 +59,13 @@ Official guidance:
 - Verified details of the liquidity pool and current DEX pair, if active.
 - Confirmed supply and distribution evidence from the TON explorer.
 - Public team/representative contact details intended for project inquiries.
+
+## TON asset registry submission preparation (2026-12-13)
+
+- [x] Prepared a draft metadata file at `ton-assets-submission/FLAG.yaml` using the public project website, Telegram link, direct PNG image URL, and the published Jetton master address.
+- [x] Added `TON_ASSETS_SUBMISSION.md` with the upstream submission steps and evidence links.
+- [ ] The draft has not yet been submitted to `tonkeeper/ton-assets`; it is not an approval or verification.
+- [ ] The original logo PNG binary is still not stored in this repository.
+- [ ] Confirm the upstream registry has no duplicate address immediately before opening a PR.
+
+Tonviewer currently identifies the contract as an active `jetton_master` and displays a max supply of 1,000,000,000 FLAG. This is an explorer snapshot, not an audit or verification approval: https://tonviewer.com/EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY
