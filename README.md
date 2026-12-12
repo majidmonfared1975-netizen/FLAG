@@ -1,0 +1,40 @@
+# FLAG — Community Token on TON
+
+**Name:** FLAG  
+**Ticker:** FLAG  
+**Network:** TON Mainnet  
+**Token contract:** `EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY`  
+**Project stage:** Early development
+
+FLAG is an independent, community-driven token project on The Open Network (TON). The project is intended to develop a community around digital participation and a future NFT-linked ecosystem. These future utilities are plans, not currently delivered product features or guaranteed benefits.
+
+## Official links
+
+- Website: https://majidmonfared1975-netizen.github.io/FLAG/
+- GitHub repository: https://github.com/majidmonfared1975-netizen/FLAG
+- Telegram community: https://t.me/PRIZE_OF_FLAG
+- TON token contract: https://tonviewer.com/EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY
+
+## Token facts
+
+- Total supply stated by the project: 1,000,000,000 FLAG.
+- Planned community allocation: 100,000,000 FLAG (10%); distribution terms and schedule remain subject to a public announcement.
+- No claim is made here that a market, liquidity level, exchange listing, airdrop, or future price is guaranteed.
+
+## Documentation
+
+- [Whitepaper](WHITEPAPER.md)
+- [Tokenomics](TOKENOMICS.md)
+- [Distribution policy](DISTRIBUTION.md)
+- [Roadmap](ROADMAP.md)
+- [Project updates](UPDATES.md)
+- [FAQ](FAQ.md)
+- [Security](SECURITY.md)
+- [Transparency](TRANSPARENCY.md)
+- [Listing readiness and evidence checklist](LISTING_READINESS.md)
+
+## Important risk notice
+
+FLAG is an early-stage, high-risk digital asset. The project does not promise profits, price appreciation, liquidity, exchange listings, or delivery of planned utilities. Verify the contract independently on TON before interacting. Never share a wallet recovery phrase or private key.
+
+Project information should be updated consistently across the website, repository, token metadata, and public social channels.
