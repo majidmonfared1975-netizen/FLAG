@@ -1,5 +1,7 @@
 # FLAG — Community Token on TON
 
+[![Validate FLAG project files](https://github.com/majidmonfared1975-netizen/FLAG/actions/workflows/validate.yml/badge.svg)](https://github.com/majidmonfared1975-netizen/FLAG/actions/workflows/validate.yml)
+
 <p align="center"><img src="https://i.ibb.co/Q3C85kbR/wide-glossy-high-detail-cinematic-circular-embl.png" alt="FLAG project logo" width="180"></p>
 
 **Name:** FLAG  
