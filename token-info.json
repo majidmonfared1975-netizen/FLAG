@@ -1,15 +1,17 @@
 {
-"name": "FLAG",
-"symbol": "FLAG",
-"blockchain": "TON",
-"network": "TON Mainnet",
-"type": "Community Token",
-"description": "A community-driven digital token built on TON Blockchain.",
-"utility": [
-"Community rewards",
-"NFT ecosystem",
-"Digital participation"
-],
-"status": "Early Development"
+  "name": "FLAG",
+  "symbol": "FLAG",
+  "blockchain": "TON",
+  "network": "TON Mainnet",
+  "type": "Community Token",
+  "description": "A community-driven digital token project on TON Blockchain. Early development stage.",
+  "contract": "EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY",
+  "image": "https://i.ibb.co/Q3C85kbR/wide-glossy-high-detail-cinematic-circular-embl.png",
+  "status": "Early Development",
+  "planned_utility": [
+    "Community rewards",
+    "NFT ecosystem",
+    "Digital participation"
+  ],
+  "utility_status": "Planned; not yet delivered"
 }
-EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY
