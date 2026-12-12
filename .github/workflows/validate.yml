@@ -1,0 +1,63 @@
+name: Validate FLAG project files
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate JSON and website links
+        run: |
+          python - <<'PY'
+          import json
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import sys
+
+          root = Path(".")
+          for filename in ("metadata.json", "token-info.json"):
+              with (root / filename).open(encoding="utf-8") as handle:
+                  data = json.load(handle)
+              if not isinstance(data, dict):
+                  raise SystemExit(f"{filename} must contain a JSON object")
+              for key in ("name", "symbol", "contract"):
+                  if not data.get(key):
+                      raise SystemExit(f"{filename} is missing {key}")
+              print(f"Valid JSON: {filename}")
+
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.hrefs = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() in ("a", "link"):
+                      for key, value in attrs:
+                          if key.lower() == "href" and value:
+                              self.hrefs.append(value)
+
+          parser = Links()
+          parser.feed((root / "index.html").read_text(encoding="utf-8"))
+          missing = []
+          for href in parser.hrefs:
+              if href.startswith(("https://", "http://", "mailto:", "#", "data:")):
+                  continue
+              target = (root / href.split("#", 1)[0].split("?", 1)[0]).resolve()
+              if not target.exists():
+                  missing.append(href)
+          if missing:
+              raise SystemExit("Broken local website links: " + ", ".join(missing))
+          print("Website local links: OK")
+          PY
