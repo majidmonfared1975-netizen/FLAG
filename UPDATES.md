@@ -7,6 +7,8 @@
 - [x] Token information published
 - [x] Airdrop information published
 - [x] Community allocation announced
+- [x] Automated repository checks for metadata JSON and local website links
+- [x] Official logo reference added to the website and repository metadata
 
 ## In Progress
 
@@ -15,6 +17,7 @@
 - [ ] Public distribution preparation
 - [ ] Liquidity planning
 - [ ] Public trading launch
+- [ ] Store the original logo image file directly in the repository (currently externally hosted)
 
 ## Official Contract
 
