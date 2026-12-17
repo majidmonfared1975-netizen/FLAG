@@ -17,6 +17,9 @@ FLAG is an independent, community-driven token project on The Open Network (TON)
 - Website: https://majidmonfared1975-netizen.github.io/FLAG/
 - GitHub repository: https://github.com/majidmonfared1975-netizen/FLAG
 - Telegram community: https://t.me/PRIZE_OF_FLAG
+- X: https://x.com/flagmetavegqtk
+- NFT collection: https://getgems.io/collection/EQA5bnvI6lTv-Qb4SNcwJ3UNM7R0s2Zh4f3Nml9eNQn_pkeS
+- STON.fi swap page: https://ston.fi/swap?chartVisible=false&ft=TON&tt=FLAG
 - TON token contract: https://tonviewer.com/EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY
 
 ## Token facts
