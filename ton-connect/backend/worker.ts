@@ -127,14 +127,23 @@ export { TonProofChallengeStore } from './ton-proof-challenge-do';
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    // TON Connect wallets fetch this manifest cross-origin without cookies.
     if (url.pathname === '/tonconnect-manifest.json' && request.method === 'GET') {
-      if (!env.ICON_URL || !/^https:\/\//i.test(env.ICON_URL)) return json({ error: 'manifest_icon_not_configured' }, 503, { 'access-control-allow-origin': '*' });
+      if (!env.ICON_URL || !/^https:\/\//i.test(env.ICON_URL)) {
+        return json({ error: 'manifest_icon_not_configured' }, 503, { 'access-control-allow-origin': '*' });
+      }
       return json({
         url: env.APP_ORIGIN.replace(/\/$/, ''),
         name: 'FLAG Metaverse',
         iconUrl: env.ICON_URL
-      }, 200, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET', 'content-type': 'application/json; charset=utf-8' });
+      }, 200, {
+        'access-control-allow-origin': '*',
+        'access-control-allow-methods': 'GET',
+        'content-type': 'application/json; charset=utf-8'
+      });
     }
+
     if (!url.pathname.startsWith('/api/ton-proof/')) return json({ error: 'not_found' }, 404);
     if (!checkOrigin(request, env)) return withApiCors(json({ error: 'origin_rejected' }, 403), env);
     if (request.method === 'OPTIONS') return withApiCors(new Response(null, { status: 204 }), env);
@@ -149,41 +158,68 @@ export default {
         const attemptId = b64url(attemptBytes);
         const issued = await doRequest(env, telegramUserId, '/issue', { attemptId });
         const now = Math.floor(Date.now() / 1000);
-        const preauth = await signCookie({ typ: 'pre', uid: telegramUserId, attempt: attemptId, payload: issued.payload, exp: now + 300 }, env.SESSION_HMAC_SECRET);
-        return withApiCors(json({ payload: issued.payload }, 200, { 'set-cookie': cookie(PREAUTH_COOKIE, preauth, 300) });
+        const preauth = await signCookie({
+          typ: 'pre', uid: telegramUserId, attempt: attemptId,
+          payload: issued.payload, exp: now + 300
+        }, env.SESSION_HMAC_SECRET);
+        return withApiCors(json({ payload: issued.payload }, 200, {
+          'set-cookie': cookie(PREAUTH_COOKIE, preauth, 300)
+        }), env);
       }
 
       if (url.pathname === '/api/ton-proof/verify') {
-        const preauth = await readCookie<{ typ: string; uid: string; attempt: string; payload: string; exp: number }>(request, PREAUTH_COOKIE, env.SESSION_HMAC_SECRET);
-        if (!preauth || preauth.typ !== 'pre') return withApiCors(json({ error: 'login_attempt_missing' }, 401);
+        const preauth = await readCookie<{
+          typ: string; uid: string; attempt: string; payload: string; exp: number
+        }>(request, PREAUTH_COOKIE, env.SESSION_HMAC_SECRET);
+        if (!preauth || preauth.typ !== 'pre') {
+          return withApiCors(json({ error: 'login_attempt_missing' }, 401), env);
+        }
         const body = await request.json();
         const parsed = CheckProofRequest.parse(body);
-        if (parsed.proof.payload !== preauth.payload) return withApiCors(json({ error: 'challenge_attempt_mismatch' }, 401);
+        if (parsed.proof.payload !== preauth.payload) {
+          return withApiCors(json({ error: 'challenge_attempt_mismatch' }, 401), env);
+        }
         const telegramUserId = await verifyTelegramInitData((body as any)?.initData, env.TELEGRAM_BOT_TOKEN);
-        if (telegramUserId !== preauth.uid) return withApiCors(json({ error: 'telegram_user_mismatch' }, 403);
+        if (telegramUserId !== preauth.uid) {
+          return withApiCors(json({ error: 'telegram_user_mismatch' }, 403), env);
+        }
 
         const identity = await verifyTonProof(parsed, new URL(env.APP_ORIGIN).host);
-        const consumed = await doRequest(env, preauth.uid, '/consume', { payload: parsed.proof.payload, attemptId: preauth.attempt });
-        if (!consumed.ok) return withApiCors(json({ error: 'challenge_replayed_or_expired' }, 401);
+        const consumed = await doRequest(env, preauth.uid, '/consume', {
+          payload: parsed.proof.payload, attemptId: preauth.attempt
+        });
+        if (!consumed.ok) {
+          return withApiCors(json({ error: 'challenge_replayed_or_expired' }, 401), env);
+        }
 
         const now = Math.floor(Date.now() / 1000);
         const session = await signCookie({
-          typ: 'auth', uid: preauth.uid, wallet: identity.address, network: identity.network, exp: now + SESSION_AGE
+          typ: 'auth', uid: preauth.uid, wallet: identity.address,
+          network: identity.network, exp: now + SESSION_AGE
         }, env.SESSION_HMAC_SECRET);
         const headers = new Headers();
         headers.set('content-type', 'application/json; charset=utf-8');
         headers.set('cache-control', 'no-store');
         headers.append('set-cookie', clearCookie(PREAUTH_COOKIE));
         headers.append('set-cookie', cookie(AUTH_COOKIE, session, SESSION_AGE));
-        return withApiCors(new Response(JSON.stringify({ address: identity.address, network: identity.network }), { status: 200, headers }), env);
+        return withApiCors(new Response(JSON.stringify({
+          address: identity.address, network: identity.network
+        }), { status: 200, headers }), env);
       }
 
       if (url.pathname === '/api/ton-proof/session') {
-        const session = await readCookie<{ typ: string; uid: string; wallet: string; network: string; exp: number }>(request, AUTH_COOKIE, env.SESSION_HMAC_SECRET);
-        if (!session || session.typ !== 'auth') return withApiCors(json({ authenticated: false }, 401);
-        return withApiCors(json({ authenticated: true, walletAddress: session.wallet, network: session.network });
+        const session = await readCookie<{
+          typ: string; uid: string; wallet: string; network: string; exp: number
+        }>(request, AUTH_COOKIE, env.SESSION_HMAC_SECRET);
+        if (!session || session.typ !== 'auth') {
+          return withApiCors(json({ authenticated: false }, 401), env);
+        }
+        return withApiCors(json({
+          authenticated: true, walletAddress: session.wallet, network: session.network
+        }), env);
       }
-      return withApiCors(json({ error: 'not_found' }, 404);
+
+      return withApiCors(json({ error: 'not_found' }, 404), env);
     } catch (error) {
       const message = error instanceof Error ? error.message : 'request_failed';
       return withApiCors(json({ error: message }, 400), env);
