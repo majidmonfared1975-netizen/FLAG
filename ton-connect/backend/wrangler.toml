@@ -13,6 +13,7 @@ new_sqlite_classes = ["TonProofChallengeStore"]
 
 [vars]
 APP_ORIGIN = "https://YOUR-STAGING-WORKER.workers.dev"
+ICON_URL = "https://YOUR-PUBLIC-HOST/flag-icon-180.png"
 
 # Set secrets before deployment:
 # npx wrangler secret put TELEGRAM_BOT_TOKEN
