@@ -9,7 +9,7 @@ This branch now contains a separate Cloudflare Worker project for TON wallet aut
 - `backend/ton-proof-challenge-do.ts`: Durable Object implementation with a transactional one-time challenge consume.
 - `backend/ton-proof-service.ts`: TON proof message construction, wallet-state-init/address check, public-key resolution, domain/network/timestamp validation, and signature verification.
 - `backend/wallets-data.ts` and `backend/wallet-contract-v4-r1.ts`: wallet-version parsing helpers based on the TON Connect SDK demo backend.
-- `backend/wrangler.toml`: separate Worker name and a new SQLite Durable Object migration.
+- `backend/wrangler.toml`: separate Worker name, public manifest icon setting, and a new SQLite Durable Object migration.
 - `backend/package.json`: isolated dependencies and staging deployment command.
 
 ## What the staging Worker does
@@ -33,8 +33,9 @@ From this directory:
 4. Generate a separate random session-signing secret (at least 32 random bytes) and set it with `npx wrangler secret put SESSION_HMAC_SECRET`.
 5. Run `npm run typecheck` and resolve any dependency/type errors.
 6. Deploy only this separate staging Worker with `npm run deploy:staging`. Wrangler applies the new Durable Object migration to this Worker; do not bind the production Arena namespace.
-7. Host `tonconnect-manifest.json` at the staging origin with a direct HTTPS PNG/ICO icon, then configure the browser bundle and dApp domain to match.
-8. Test Telegram HMAC rejection, stale initData, unsupported wallet, wrong domain/network, altered state-init, invalid signature, expired challenge, replayed challenge, and successful session rotation before any production integration.
+7. Set `ICON_URL` in `wrangler.toml` to a direct public HTTPS PNG/ICO (180×180 recommended). The Worker serves `/tonconnect-manifest.json` publicly with permissive CORS; the icon itself must also be public and fetchable without a challenge.
+8. Configure the browser bundle and dApp domain to match, then test the manifest and icon from outside the Cloudflare account.
+9. Test Telegram HMAC rejection, stale initData, unsupported wallet, wrong domain/network, altered state-init, invalid signature, expired challenge, replayed challenge, and successful session rotation before any production integration.
 
 Do not copy secrets into GitHub, source files, chat messages, or frontend code.
 
