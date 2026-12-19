@@ -29,7 +29,7 @@ export async function createFlagTonConnect(onAuthenticated = () => {}, onError =
     throw new Error('TON Connect UI bundle is not loaded');
   }
 
-  const challenge = await postJSON(API.payload);
+  const initData = globalThis.Telegram?.WebApp?.initData || '';\n  if (!initData) throw new Error('Open FLAG Metaverse inside the Telegram bot first');\n  const challenge = await postJSON(API.payload, { initData });
   if (typeof challenge.payload !== 'string' || !challenge.payload) {
     throw new Error('Server did not issue a wallet challenge');
   }
