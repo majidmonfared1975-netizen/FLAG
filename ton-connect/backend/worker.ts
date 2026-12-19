@@ -5,6 +5,7 @@ export interface Env {
   TELEGRAM_BOT_TOKEN: string;
   SESSION_HMAC_SECRET: string;
   APP_ORIGIN: string;
+  ICON_URL: string;
   TON_PROOF_CHALLENGES: DurableObjectNamespace;
 }
 
@@ -115,6 +116,14 @@ export { TonProofChallengeStore } from './ton-proof-challenge-do';
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === '/tonconnect-manifest.json' && request.method === 'GET') {
+      if (!env.ICON_URL || !/^https:\/\//i.test(env.ICON_URL)) return json({ error: 'manifest_icon_not_configured' }, 503, { 'access-control-allow-origin': '*' });
+      return json({
+        url: env.APP_ORIGIN.replace(/\/$/, ''),
+        name: 'FLAG Metaverse',
+        iconUrl: env.ICON_URL
+      }, 200, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET', 'content-type': 'application/json; charset=utf-8' });
+    }
     if (!url.pathname.startsWith('/api/ton-proof/')) return json({ error: 'not_found' }, 404);
     if (!checkOrigin(request, env)) return json({ error: 'origin_rejected' }, 403);
     if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
