@@ -57,7 +57,9 @@ async function verifyTelegramInitData(initData: string, botToken: string): Promi
     .map(([key, value]) => key + '=' + value)
     .join('\n');
   const secret = await hmac('WebAppData', botToken);
-  const key = await crypto.subtle.importKey('raw', secret, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const secretBuffer = new ArrayBuffer(secret.byteLength);
+  new Uint8Array(secretBuffer).set(secret);
+  const key = await crypto.subtle.importKey('raw', secretBuffer, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const calculated = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(check)));
   const expected = Uint8Array.from(receivedHash.match(/.{2}/g)!, x => parseInt(x, 16));
   if (!equal(calculated, expected)) throw new Error('telegram_init_data_signature_invalid');
