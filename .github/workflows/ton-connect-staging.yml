@@ -1,0 +1,24 @@
+name: TON Connect staging typecheck
+
+on:
+  push:
+    branches: [tonconnect-staging]
+    paths:
+      - "ton-connect/backend/**"
+      - ".github/workflows/ton-connect-staging.yml"
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ton-connect/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ton-connect/backend/package.json
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
