@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const CheckProofRequest = z.object({
   address: z.string().min(1).max(128),
-  network: z.string().regex(/^-?\\d{1,12}$/),
+  network: z.string().regex(/^-?\d{1,12}$/),
   public_key: z.string().regex(/^[0-9a-fA-F]{64}$/).optional(),
   proof: z.object({
     timestamp: z.coerce.number().int().nonnegative(),
