@@ -1,4 +1,4 @@
-import { Address, TonClient4 } from '@ton/ton';
+import { Address } from '@ton/ton';
 import { CheckProofRequest } from './check-proof-request';
 import { verifyTonProof } from './ton-proof-service';
 
@@ -32,8 +32,7 @@ export async function authenticateTonProof(
   if (attempt.expiresAt <= now) throw new Error('login_attempt_expired');
   if (body.proof.payload !== attempt.expectedPayload) throw new Error('challenge_attempt_mismatch');
 
-  const client = new TonClient4({ endpoint: 'https://mainnet-v4.tonhubapi.com' });
-  const identity = await verifyTonProof(body, expectedDomain, client);
+  const identity = await verifyTonProof(body, expectedDomain);
 
   // Atomic consume must be implemented by the caller's DO/D1 adapter.
   if (!(await store.consume(body.proof.payload, attempt.attemptId, now))) {
