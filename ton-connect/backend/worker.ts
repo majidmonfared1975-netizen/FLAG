@@ -110,40 +110,7 @@ async function doRequest(env: Env, telegramUserId: string, path: string, body: u
   return data;
 }
 
-export class TonProofChallengeStore {
-  private ctx: DurableObjectState;
-  constructor(ctx: DurableObjectState) { this.ctx = ctx; }
-
-  async fetch(request: Request): Promise<Response> {
-    if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
-    const url = new URL(request.url);
-    let body: any;
-    try { body = await request.json(); } catch { return json({ error: 'invalid_json' }, 400); }
-    if (url.pathname === '/issue') {
-      const { attemptId } = body || {};
-      if (typeof attemptId !== 'string' || !/^[A-Za-z0-9_-]{20,128}$/.test(attemptId)) return json({ error: 'invalid_attempt' }, 400);
-      const bytes = new Uint8Array(32);
-      crypto.getRandomValues(bytes);
-      const payload = b64url(bytes);
-      const issuedAt = Date.now();
-      await this.ctx.storage.put('active_challenge', { payload, attemptId, issuedAt, expiresAt: issuedAt + 5 * 60 * 1000 });
-      return json({ payload, expiresAt: issuedAt + 5 * 60 * 1000 });
-    }
-    if (url.pathname === '/consume') {
-      const { payload, attemptId } = body || {};
-      if (typeof payload !== 'string' || typeof attemptId !== 'string') return json({ error: 'invalid_challenge' }, 400);
-      const result = await this.ctx.storage.transaction(async txn => {
-        const current = await txn.get<{ payload: string; attemptId: string; issuedAt: number; expiresAt: number }>('active_challenge');
-        if (!current || current.payload !== payload || current.attemptId !== attemptId) return { ok: false, reason: 'challenge_mismatch' };
-        await txn.delete('active_challenge');
-        if (Date.now() > current.expiresAt) return { ok: false, reason: 'challenge_expired' };
-        return { ok: true };
-      });
-      return result.ok ? json(result) : json({ error: result.reason }, 401);
-    }
-    return json({ error: 'not_found' }, 404);
-  }
-}
+export { TonProofChallengeStore } from './ton-proof-challenge-do';
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
