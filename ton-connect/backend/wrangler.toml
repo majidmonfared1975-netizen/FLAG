@@ -12,7 +12,7 @@ tag = "v1"
 new_sqlite_classes = ["TonProofChallengeStore"]
 
 [vars]
-APP_ORIGIN = "https://flag-ton-auth-staging.majidmonfared1975.workers.dev"
+APP_ORIGIN = "https://rough-art-799c.majidmonfared1975.workers.dev"
 ICON_URL = "https://i.ibb.co/Q3C85kbR/wide-glossy-high-detail-cinematic-circular-embl.png"
 
 # Set secrets before deployment:
