@@ -8,13 +8,13 @@
   },
   "dependencies": {
     "@ton/crypto": "^3.3.0",
-    "@ton/ton": "^15.1.0",
+    "@ton/ton": "^16.2.4",
     "buffer": "^6.0.3",
-    "zod": "^3.24.0"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
-    "typescript": "^5.7.0",
+    "typescript": "^5.9.2",
     "wrangler": "^4.0.0",
-    "@cloudflare/workers-types": "^4.20261219.0"
+    "@cloudflare/workers-types": "^5.20261217.1"
   }
 }
