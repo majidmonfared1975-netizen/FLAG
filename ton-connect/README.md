@@ -28,13 +28,13 @@ The verifier currently fails closed for wallet code versions not recognized by t
 From this directory:
 
 1. Install dependencies with `npm install`.
-2. Set the actual staging origin in `wrangler.toml` under `APP_ORIGIN`. It must exactly match the deployed Worker origin.
+2. Keep `APP_ORIGIN` set to the exact metaverse frontend origin (currently configured as `https://rough-art-799c.majidmonfared1975.workers.dev`). It is intentionally not the auth Worker origin: this is the domain the wallet signs in `ton_proof`.
 3. Set the bot token with `npx wrangler secret put TELEGRAM_BOT_TOKEN`.
 4. Generate a separate random session-signing secret (at least 32 random bytes) and set it with `npx wrangler secret put SESSION_HMAC_SECRET`.
 5. Run `npm run typecheck` and resolve any dependency/type errors.
 6. Deploy only this separate staging Worker with `npm run deploy:staging`. Wrangler applies the new Durable Object migration to this Worker; do not bind the production Arena namespace.
-7. Set `ICON_URL` in `wrangler.toml` to a direct public HTTPS PNG/ICO (180×180 recommended). The Worker serves `/tonconnect-manifest.json` publicly with permissive CORS; the icon itself must also be public and fetchable without a challenge.
-8. Configure the browser bundle and dApp domain to match, then test the manifest and icon from outside the Cloudflare account.
+7. `ICON_URL` is prefilled with the project's direct HTTPS PNG logo. The auth Worker serves `/tonconnect-manifest.json` publicly with permissive CORS; verify the icon is still publicly fetchable without a challenge.
+8. Add the browser client to a staging copy of the metaverse page and load the TON Connect UI bundle. The client calls the auth Worker origin with `credentials: include`; its manifest is hosted by the auth Worker but identifies the metaverse frontend as the app URL. Test the manifest and icon from outside the Cloudflare account.
 9. Test Telegram HMAC rejection, stale initData, unsupported wallet, wrong domain/network, altered state-init, invalid signature, expired challenge, replayed challenge, and successful session rotation before any production integration.
 
 Do not copy secrets into GitHub, source files, chat messages, or frontend code.
@@ -44,7 +44,7 @@ Do not copy secrets into GitHub, source files, chat messages, or frontend code.
 - NFT item ownership verification against the exact FLAG collection.
 - The rule that grants a specific villa only while the authenticated wallet owns its matching NFT.
 - A production-ready server-side session store/revocation mechanism. The current staging cookie is signed and expires, but is stateless.
-- The public manifest and direct PNG/ICO icon asset.
+- Wiring the browser client into a staging copy of the metaverse island (not the production Worker).
 - Deployment and live end-to-end tests.
 
 Until those steps are complete, wallet authentication is staging code only and must not be advertised as a live NFT-to-villa connection. Never request a seed phrase or private key.
