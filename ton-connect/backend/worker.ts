@@ -92,13 +92,22 @@ async function readCookie<T extends Record<string, unknown>>(request: Request, n
   } catch { return null; }
 }
 function cookie(name: string, value: string, maxAge: number): string {
-  return name + '=' + value + '; Path=/; Max-Age=' + maxAge + '; HttpOnly; Secure; SameSite=Lax';
+  return name + '=' + value + '; Path=/; Max-Age=' + maxAge + '; HttpOnly; Secure; SameSite=None';
 }
 function clearCookie(name: string): string {
-  return name + '=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax';
+  return name + '=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None';
 }
 function checkOrigin(request: Request, env: Env): boolean {
   return request.headers.get('origin') === env.APP_ORIGIN;
+}
+function withApiCors(response: Response, env: Env): Response {
+  const headers = new Headers(response.headers);
+  headers.set('access-control-allow-origin', env.APP_ORIGIN);
+  headers.set('access-control-allow-credentials', 'true');
+  headers.set('access-control-allow-methods', 'POST, OPTIONS');
+  headers.set('access-control-allow-headers', 'content-type');
+  headers.append('vary', 'Origin');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 async function doRequest(env: Env, telegramUserId: string, path: string, body: unknown): Promise<any> {
   const id = env.TON_PROOF_CHALLENGES.idFromName(telegramUserId);
@@ -127,8 +136,9 @@ export default {
       }, 200, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET', 'content-type': 'application/json; charset=utf-8' });
     }
     if (!url.pathname.startsWith('/api/ton-proof/')) return json({ error: 'not_found' }, 404);
-    if (!checkOrigin(request, env)) return json({ error: 'origin_rejected' }, 403);
-    if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+    if (!checkOrigin(request, env)) return withApiCors(json({ error: 'origin_rejected' }, 403), env);
+    if (request.method === 'OPTIONS') return withApiCors(new Response(null, { status: 204 }), env);
+    if (request.method !== 'POST') return withApiCors(json({ error: 'method_not_allowed' }, 405), env);
 
     try {
       if (url.pathname === '/api/ton-proof/payload') {
@@ -140,21 +150,21 @@ export default {
         const issued = await doRequest(env, telegramUserId, '/issue', { attemptId });
         const now = Math.floor(Date.now() / 1000);
         const preauth = await signCookie({ typ: 'pre', uid: telegramUserId, attempt: attemptId, payload: issued.payload, exp: now + 300 }, env.SESSION_HMAC_SECRET);
-        return json({ payload: issued.payload }, 200, { 'set-cookie': cookie(PREAUTH_COOKIE, preauth, 300) });
+        return withApiCors(json({ payload: issued.payload }, 200, { 'set-cookie': cookie(PREAUTH_COOKIE, preauth, 300) });
       }
 
       if (url.pathname === '/api/ton-proof/verify') {
         const preauth = await readCookie<{ typ: string; uid: string; attempt: string; payload: string; exp: number }>(request, PREAUTH_COOKIE, env.SESSION_HMAC_SECRET);
-        if (!preauth || preauth.typ !== 'pre') return json({ error: 'login_attempt_missing' }, 401);
+        if (!preauth || preauth.typ !== 'pre') return withApiCors(json({ error: 'login_attempt_missing' }, 401);
         const body = await request.json();
         const parsed = CheckProofRequest.parse(body);
-        if (parsed.proof.payload !== preauth.payload) return json({ error: 'challenge_attempt_mismatch' }, 401);
+        if (parsed.proof.payload !== preauth.payload) return withApiCors(json({ error: 'challenge_attempt_mismatch' }, 401);
         const telegramUserId = await verifyTelegramInitData((body as any)?.initData, env.TELEGRAM_BOT_TOKEN);
-        if (telegramUserId !== preauth.uid) return json({ error: 'telegram_user_mismatch' }, 403);
+        if (telegramUserId !== preauth.uid) return withApiCors(json({ error: 'telegram_user_mismatch' }, 403);
 
         const identity = await verifyTonProof(parsed, new URL(env.APP_ORIGIN).host);
         const consumed = await doRequest(env, preauth.uid, '/consume', { payload: parsed.proof.payload, attemptId: preauth.attempt });
-        if (!consumed.ok) return json({ error: 'challenge_replayed_or_expired' }, 401);
+        if (!consumed.ok) return withApiCors(json({ error: 'challenge_replayed_or_expired' }, 401);
 
         const now = Math.floor(Date.now() / 1000);
         const session = await signCookie({
@@ -165,18 +175,18 @@ export default {
         headers.set('cache-control', 'no-store');
         headers.append('set-cookie', clearCookie(PREAUTH_COOKIE));
         headers.append('set-cookie', cookie(AUTH_COOKIE, session, SESSION_AGE));
-        return new Response(JSON.stringify({ address: identity.address, network: identity.network }), { status: 200, headers });
+        return withApiCors(new Response(JSON.stringify({ address: identity.address, network: identity.network }), { status: 200, headers }), env);
       }
 
       if (url.pathname === '/api/ton-proof/session') {
         const session = await readCookie<{ typ: string; uid: string; wallet: string; network: string; exp: number }>(request, AUTH_COOKIE, env.SESSION_HMAC_SECRET);
-        if (!session || session.typ !== 'auth') return json({ authenticated: false }, 401);
-        return json({ authenticated: true, walletAddress: session.wallet, network: session.network });
+        if (!session || session.typ !== 'auth') return withApiCors(json({ authenticated: false }, 401);
+        return withApiCors(json({ authenticated: true, walletAddress: session.wallet, network: session.network });
       }
-      return json({ error: 'not_found' }, 404);
+      return withApiCors(json({ error: 'not_found' }, 404);
     } catch (error) {
       const message = error instanceof Error ? error.message : 'request_failed';
-      return json({ error: message }, 400);
+      return withApiCors(json({ error: message }, 400), env);
     }
   }
 };
