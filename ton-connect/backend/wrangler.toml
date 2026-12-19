@@ -1,0 +1,19 @@
+name = "flag-ton-auth-staging"
+main = "worker.ts"
+compatibility_date = "2026-12-19"
+compatibility_flags = ["nodejs_compat"]
+
+[[durable_objects.bindings]]
+name = "TON_PROOF_CHALLENGES"
+class_name = "TonProofChallengeStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TonProofChallengeStore"]
+
+[vars]
+APP_ORIGIN = "https://YOUR-STAGING-WORKER.workers.dev"
+
+# Set secrets before deployment:
+# npx wrangler secret put TELEGRAM_BOT_TOKEN
+# npx wrangler secret put SESSION_HMAC_SECRET
