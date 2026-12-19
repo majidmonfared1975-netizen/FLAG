@@ -1,5 +1,5 @@
 import { sha256 } from '@ton/crypto';
-import { Address, Cell, contractAddress, domainSignVerify, loadStateInit, TonClient4, type SignatureDomain } from '@ton/ton';
+import { Address, Cell, contractAddress, domainSignVerify, loadStateInit, type SignatureDomain } from '@ton/ton';
 import { Buffer } from 'buffer';
 import { CheckProofRequestDto } from './check-proof-request';
 import { tryParsePublicKey } from './wallets-data';
@@ -17,8 +17,7 @@ function signatureDomain(network: string): SignatureDomain {
 
 export async function verifyTonProof(
   body: CheckProofRequestDto,
-  expectedDomain: string,
-  client: TonClient4
+  expectedDomain: string
 ): Promise<{ address: string; network: string }> {
   const stateInit = loadStateInit(Cell.fromBase64(body.proof.state_init).beginParse());
   const claimedAddress = Address.parse(body.address);
