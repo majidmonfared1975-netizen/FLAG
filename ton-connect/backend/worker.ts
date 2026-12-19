@@ -105,7 +105,7 @@ async function doRequest(env: Env, telegramUserId: string, path: string, body: u
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body)
   });
-  const data = await response.json<any>();
+  const data = await response.json() as any;
   if (!response.ok) throw new Error(data.error || 'challenge_store_failed');
   return data;
 }
@@ -182,15 +182,18 @@ export default {
         const session = await signCookie({
           typ: 'auth', uid: preauth.uid, wallet: identity.address, network: identity.network, exp: now + SESSION_AGE
         }, env.SESSION_HMAC_SECRET);
-        return json({ address: identity.address, network: identity.network }, 200, {
-          'set-cookie': [clearCookie(PREAUTH_COOKIE), cookie(AUTH_COOKIE, session, SESSION_AGE)].join(', ')
-        });
+        const headers = new Headers();
+        headers.set('content-type', 'application/json; charset=utf-8');
+        headers.set('cache-control', 'no-store');
+        headers.append('set-cookie', clearCookie(PREAUTH_COOKIE));
+        headers.append('set-cookie', cookie(AUTH_COOKIE, session, SESSION_AGE));
+        return new Response(JSON.stringify({ address: identity.address, network: identity.network }), { status: 200, headers });
       }
 
       if (url.pathname === '/api/ton-proof/session') {
         const session = await readCookie<{ typ: string; uid: string; wallet: string; network: string; exp: number }>(request, AUTH_COOKIE, env.SESSION_HMAC_SECRET);
         if (!session || session.typ !== 'auth') return json({ authenticated: false }, 401);
-        return json({ authenticated: true, telegramUserId: session.uid, walletAddress: session.wallet, network: session.network });
+        return json({ authenticated: true, walletAddress: session.wallet, network: session.network });
       }
       return json({ error: 'not_found' }, 404);
     } catch (error) {
