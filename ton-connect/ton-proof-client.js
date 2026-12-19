@@ -3,13 +3,17 @@
  * Requires the pinned @tonconnect/ui browser bundle and a same-origin manifest.
  * This module is not wired into the production island.
  */
-const TON_CONNECT_MANIFEST = new URL('/tonconnect-manifest.json', location.origin).toString();
-const API = { payload: '/api/ton-proof/payload', verify: '/api/ton-proof/verify' };
+const AUTH_ORIGIN = 'https://flag-ton-auth-staging.majidmonfared1975.workers.dev';
+const TON_CONNECT_MANIFEST = AUTH_ORIGIN + '/tonconnect-manifest.json';
+const API = {
+  payload: AUTH_ORIGIN + '/api/ton-proof/payload',
+  verify: AUTH_ORIGIN + '/api/ton-proof/verify'
+};
 
 async function postJSON(path, body) {
   const response = await fetch(path, {
     method: 'POST',
-    credentials: 'same-origin',
+    credentials: 'include',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body || {})
   });
