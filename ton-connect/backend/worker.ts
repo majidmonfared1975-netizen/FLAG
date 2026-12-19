@@ -154,7 +154,7 @@ export default {
 
     try {
       if (url.pathname === '/api/ton-proof/payload') {
-        const body = await request.json<any>();
+        const body = await request.json() as any;
         const telegramUserId = await verifyTelegramInitData(body?.initData, env.TELEGRAM_BOT_TOKEN);
         const attemptBytes = new Uint8Array(24);
         crypto.getRandomValues(attemptBytes);
