@@ -33,15 +33,15 @@ function replyText(update) {
   const message = update && (update.message || update.edited_message);
   if (!message || !message.chat || !message.text) return null;
   const text = message.text.trim();
-  if (text.startsWith("/start")) {
+  if (/^\/start(?:@\w+)?(?:\s|$)/i.test(text)) {
     return { chatId: message.chat.id, text: "👋 Welcome! I’m FLAG AI, the community guide for FLAG and FLAG METAVERSE LAND. Ask me about the project, NFTs, safe participation, or community challenges. I never ask for wallet seed phrases or private keys." };
   }
-  if (text.startsWith("/help")) {
+  if (/^\/help(?:@\w+)?(?:\s|$)/i.test(text)) {
     return { chatId: message.chat.id, text: "Commands:\n/start — introduction\n/help — help\n/ask <question> — ask FLAG AI in a group\nIn private chat, simply send your question." };
   }
   const isGroup = message.chat.type === "group" || message.chat.type === "supergroup";
-  if (isGroup && !text.startsWith("/ask") && !text.includes("@")) return null;
-  const question = text.replace(/^\/ask\s*/i, "").replace(/^\/[^\s]+\s*/, "").trim();
+  if (isGroup && !/^\/ask(?:@\w+)?(?:\s|$)/i.test(text)) return null;
+  const question = text.replace(/^\/ask(?:@\w+)?\s*/i, "").replace(/^\/[^\s]+\s*/, "").trim();
   if (!question) return null;
   return { chatId: message.chat.id, question };
 }

@@ -5,7 +5,7 @@ FLAG AI is a community assistant for the FLAG TON ecosystem and FLAG METAVERSE L
 ## What this starter does
 
 - Responds to private Telegram messages.
-- In groups, responds only when a member uses `/ask` (to avoid spam).
+- In groups, responds only when a member uses `/ask your question` or `/ask@BotUsername your question` (to avoid spam).
 - Uses the OpenAI API to generate answers in the user's language.
 - Keeps replies factual and avoids promises about token price, profit, listings, audits, or exchange support.
 - Does not hold wallets, request seed phrases, sign transactions, or distribute tokens.
