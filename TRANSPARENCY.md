@@ -1,6 +1,6 @@
 # FLAG — Transparency & Public Facts
 
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-20
 
 This page separates currently published project information, owner-reported activity, and plans that still require proof or implementation.
 
@@ -26,6 +26,12 @@ No circulating-supply figure is asserted here. The community rewards described b
 The project owner reports that approximately 1,000,000 FLAG has been distributed to around 30 recipients. The reported recipients include comparatively large holders of FLAG METAVERSE LAND NFTs and people who newly purchased NFTs from the collection.
 
 These are approximate, owner-reported figures and have not yet been independently reconciled against a published list of on-chain transactions. This record does not imply that every NFT holder or buyer is automatically entitled to receive FLAG, nor that an ongoing reward schedule is guaranteed. Transaction hashes and recipient-level amounts should be added when available, with personal information kept private.
+
+## Tonkeeper asset registry status
+
+A metadata pull request was submitted to the upstream Tonkeeper asset registry as [PR #7016](https://github.com/tonkeeper/ton-assets/pull/7016). The pull request is closed without being merged. This repository therefore does not claim that FLAG is approved or listed in the Tonkeeper registry through that submission.
+
+Any future registry status change must be supported by a direct upstream merged change or another official confirmation.
 
 ## Development and utility
 
