@@ -22,6 +22,10 @@ FLAG is an independent, community-driven token project on The Open Network (TON)
 - STON.fi swap page: https://ston.fi/swap?chartVisible=false&ft=TON&tt=FLAG
 - TON token contract: https://tonviewer.com/EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY
 
+## Tonkeeper registry status
+
+The project submitted [PR #7016](https://github.com/tonkeeper/ton-assets/pull/7016) to the Tonkeeper asset registry. That pull request was closed without being merged; FLAG is not represented here as Tonkeeper-approved or registry-listed.
+
 ## Token facts
 
 - Total supply stated by the project: 1,000,000,000 FLAG.
