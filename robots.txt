@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://majidmonfared1975-netizen.github.io/FLAG/sitemap.xml
