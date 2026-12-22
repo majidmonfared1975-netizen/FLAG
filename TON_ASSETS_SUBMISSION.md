@@ -1,13 +1,25 @@
 # TON Assets registry submission — FLAG
 
-Last reviewed: 2026-12-20
+Last reviewed: 2026-12-23
 
 ## Actual submission history
 
 - A FLAG metadata pull request was submitted to the upstream `tonkeeper/ton-assets` repository as [PR #7016](https://github.com/tonkeeper/ton-assets/pull/7016).
-- The pull request is closed and was not merged.
+- Submitted: 2026-12-08.
+- Closed: 2026-12-17, without being merged.
 - Therefore FLAG has **not** been approved or added to the Tonkeeper asset registry through this request.
-- Do not describe the project as Tonkeeper-verified or registry-listed on the basis of this PR.
+- The Keeper team commented that it reserves the right to refuse verification without providing an explanation.
+- No specific metadata defect or eligibility reason was provided in that response.
+
+## Separate security-warning review request
+
+A separate request was posted in the PR discussion on 2026-12-17 concerning the «Scam» warning displayed for FLAG in Tonkeeper. The request asks the relevant team to identify the source or basis of the warning and review it as a possible false positive.
+
+This is a request only. No removal, clearance, or conclusion that the warning is erroneous is confirmed in this repository.
+
+## Price-display question
+
+A further question was posted on 2026-12-22 asking whether FLAG price display in Tonkeeper can be considered separately from a verification badge. No response or price-display eligibility confirmation is recorded here.
 
 ## Submitted token information
 
@@ -17,6 +29,7 @@ Last reviewed: 2026-12-20
 - Jetton master: `EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY`
 - Website: https://majidmonfared1975-netizen.github.io/FLAG/
 - Telegram: https://t.me/PRIZE_OF_FLAG
+- X account included in the submitted PR: https://x.com/flagmetavegqtk
 - Image used in draft metadata: https://i.ibb.co/Q3C85kbR/wide-glossy-high-detail-cinematic-circular-embl.png
 
 The submitted metadata draft is stored at [ton-assets-submission/FLAG.yaml](ton-assets-submission/FLAG.yaml).
