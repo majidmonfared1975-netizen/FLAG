@@ -25,7 +25,6 @@ jobs:
           import json
           from html.parser import HTMLParser
           from pathlib import Path
-          import sys
 
           root = Path(".")
           for filename in ("metadata.json", "token-info.json"):
@@ -61,3 +60,9 @@ jobs:
               raise SystemExit("Broken local website links: " + ", ".join(missing))
           print("Website local links: OK")
           PY
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Test FLAG AI webhook protections
+        run: node --test flag-ai/test/*.test.js
