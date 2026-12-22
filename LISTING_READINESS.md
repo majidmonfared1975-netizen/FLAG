@@ -1,6 +1,6 @@
 # FLAG — Listing Readiness & Evidence Checklist
 
-Last reviewed: 2026-12-20
+Last reviewed: 2026-12-23
 
 This document records public project information, submission history, and remaining evidence requirements. It is not a claim of approval or listing eligibility.
 
@@ -19,15 +19,18 @@ This document records public project information, submission history, and remain
 - Stated total supply: 1,000,000,000 FLAG.
 - Planned community allocation: 100,000,000 FLAG (10%).
 
-## Tonkeeper asset registry history
+## Tonkeeper asset registry and wallet history
 
 - [x] Prepared FLAG metadata YAML.
 - [x] Submitted upstream pull request [tonkeeper/ton-assets#7016](https://github.com/tonkeeper/ton-assets/pull/7016).
-- [x] PR #7016 was closed without being merged.
+- [x] PR #7016 was closed without being merged on 2026-12-17.
 - [ ] Tonkeeper registry approval has not been established.
-- [ ] Review the full PR discussion and maintainer feedback before considering any future submission.
+- [x] Separate request for review of the Tonkeeper «Scam» security warning posted on 2026-12-17.
+- [ ] Security-warning review outcome: not confirmed; do not claim the warning has been removed or cleared.
+- [x] Asked on 2026-12-22 whether price display in Tonkeeper can be considered separately from a verification badge.
+- [ ] Tonkeeper price-display eligibility or approval: not confirmed.
 
-Do not advertise FLAG as Tonkeeper-verified or registry-listed unless a future accepted upstream change can be directly linked.
+The Keeper team stated that it reserves the right to refuse verification without providing an explanation. No specific rejection reason is documented. The security-warning review and price-display question are separate matters and must not be described as resolved.
 
 ## Work present in this repository
 
@@ -62,6 +65,7 @@ Official guidance:
 4. Keep website, repository, metadata, and public channels consistent.
 5. Do not pay intermediaries who promise guaranteed verification or listings.
 6. Do not submit duplicate or spam applications.
+7. Do not claim Tonkeeper verification, price display, or removal of a security warning without confirmation from the relevant provider.
 
 ## Outstanding evidence
 
@@ -70,7 +74,7 @@ Official guidance:
 - Verified liquidity pool address and current DEX pair data, if active.
 - On-chain supply, allocation, and distribution evidence.
 - Public team/representative contact details intended for project inquiries.
-- Review of the closed Tonkeeper PR and any future upstream requirements.
+- Status update from Tonkeeper on the separate security-warning review and price-display question.
 
 ## Risk notice
 
