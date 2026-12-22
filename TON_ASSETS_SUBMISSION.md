@@ -1,36 +1,44 @@
 # TON Assets verification submission — FLAG
 
-Prepared: 2026-12-13
+Last reviewed: 2026-12-23
 
-This is a draft submission file for the official Tonkeeper asset registry. It has **not** been submitted or approved.
+This document records the actual submission history. It is not a claim of Tonkeeper approval.
 
-## Draft file
+## Submitted request
 
-Copy `ton-assets-submission/FLAG.yaml` into the `jettons/` directory of a fork of `tonkeeper/ton-assets`, then open a pull request against the upstream repository.
+- Repository: https://github.com/tonkeeper/ton-assets
+- Pull request: [#7016 — Add FLAG Jetton metadata](https://github.com/tonkeeper/ton-assets/pull/7016)
+- Submitted: 2026-12-08
+- Closed: 2026-12-17
+- Outcome: closed without merge; no Tonkeeper asset verification was granted.
 
-## Public evidence checked
+The Keeper team commented: “Keeper team reserves the right to refuse verification without any explanation.” No specific metadata defect or eligibility reason was provided in that response.
+
+## Separate security-warning review request
+
+A separate request was posted in the PR discussion on 2026-12-17 concerning the «Scam» warning displayed for FLAG in Tonkeeper. The request asks the relevant team to identify the source/basis of the warning and review it as a possible false positive. This is a request only; no removal or clearance is confirmed in this repository.
+
+The PR discussion also contains a later question, posted 2026-12-22, asking whether FLAG price display in Tonkeeper can be considered separately from a verification badge. No response or outcome is recorded here.
+
+## Public project references
 
 - Jetton master explorer: https://tonviewer.com/EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY
-- The explorer currently identifies the address as an active `jetton_master` and displays a maximum supply of 1,000,000,000 FLAG.
 - Project website: https://majidmonfared1975-netizen.github.io/FLAG/
 - Project Telegram: https://t.me/PRIZE_OF_FLAG
-- Direct image URL: https://i.ibb.co/Q3C85kbR/wide-glossy-high-detail-cinematic-circular-embl.png
+- Project X account submitted in the PR: https://x.com/flagmetavegqtk
+- Direct image URL used in the metadata draft: https://i.ibb.co/Q3C85kbR/wide-glossy-high-detail-cinematic-circular-embl.png
 
-## Before submission
-
-1. Confirm the direct image URL continues to load and shows the official FLAG logo.
-2. Confirm name, symbol, contract address, website and Telegram match the on-chain metadata and official project channels.
-3. Check upstream `tonkeeper/ton-assets` for duplicate address entries immediately before opening the PR.
-4. Submit only the YAML file under `jettons/`; do not edit generated JSON files or the upstream README.
-5. Wait for maintainer review. A pull request is not approval, and no payment is required for verification review.
-
-Official instructions: https://github.com/tonkeeper/ton-assets#how-to-create-a-pull-request
-
-## Status
+## Current status
 
 - [x] Draft YAML prepared.
-- [x] Contract page checked on Tonviewer.
-- [x] Website and Telegram links included.
-- [ ] Original logo PNG stored in this project repository.
-- [ ] Pull request opened in `tonkeeper/ton-assets`.
-- [ ] Maintainer approval received.
+- [x] Pull request submitted to Tonkeeper.
+- [x] Submission outcome recorded as closed without merge.
+- [x] Separate security-warning review request posted.
+- [ ] Tonkeeper asset verification approved.
+- [ ] Security warning review resolved and, if appropriate, warning removed.
+- [ ] Price display eligibility confirmed by Tonkeeper or its market-data provider.
+- [ ] Original logo PNG stored directly in this project repository.
+
+Official upstream instructions: https://github.com/tonkeeper/ton-assets#how-to-create-a-pull-request
+
+A submitted pull request is not an approval. Do not claim a Tonkeeper badge, verification, price display, or security clearance unless independently confirmed by the relevant provider.
