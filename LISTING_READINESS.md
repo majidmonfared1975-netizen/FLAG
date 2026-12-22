@@ -1,10 +1,10 @@
 # FLAG — Listing Readiness & Evidence Checklist
 
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-23
 
 This document records public, verifiable facts and remaining work. It is not a claim of approval or listing eligibility.
 
-## Current verified project information
+## Current project information
 
 - Project: FLAG
 - Symbol: FLAG
@@ -17,20 +17,31 @@ This document records public, verifiable facts and remaining work. It is not a c
 - Stated total supply: 1,000,000,000 FLAG.
 - Planned community allocation: 100,000,000 FLAG. Actual distribution, wallet balances, and schedule must be substantiated on-chain before any application.
 
+## Tonkeeper submission history
+
+- [x] Metadata submission PR [#7016](https://github.com/tonkeeper/ton-assets/pull/7016) opened on 2026-12-08.
+- [x] PR closed without merge on 2026-12-17.
+- [ ] Tonkeeper asset verification: not approved.
+- [x] Separate request for review of the Tonkeeper «Scam» security warning posted on 2026-12-17.
+- [ ] Security-warning review outcome: not confirmed.
+- [x] Asked on 2026-12-22 whether price display in Tonkeeper can be considered separately from a verification badge.
+- [ ] Tonkeeper price-display eligibility or approval: not confirmed.
+
+The Keeper team stated in the PR discussion that it reserves the right to refuse verification without providing an explanation. No specific rejection reason is documented. The security-warning review is a separate matter and must not be described as resolved.
+
 ## Work completed in this repository
 
-- [x] Public project repository.
-- [x] Website source and public contract address.
-- [x] Whitepaper and token information documents.
-- [x] Distribution, security, roadmap, FAQ, and transparency documents.
+- [x] Public project repository and website source.
+- [x] Public contract address and token information documents.
+- [x] Whitepaper, distribution, security, roadmap, FAQ, and transparency documents.
 - [x] Public Telegram community link.
 - [x] Automated GitHub Actions checks for JSON validity and local website links.
-- [x] Added `assets/FLAG-logo.svg` as a repository-hosted SVG reference to the confirmed official ImgBB logo.
-- [ ] Original logo PNG binary still needs to be committed to `assets/FLAG-logo.png`; the SVG references the externally hosted PNG and is not a self-contained copy.
+- [x] Added `assets/FLAG-logo.svg` as a repository-hosted SVG reference to the external ImgBB logo.
+- [ ] Original logo PNG binary still needs to be committed to `assets/FLAG-logo.png`; the SVG references an externally hosted PNG and is not a self-contained copy.
 - [ ] Verify and publish the official Jetton metadata URI and image URL.
 - [ ] Publish a public team/contact identity and a monitored contact method.
 - [ ] Publish dated, evidence-backed project updates and working product/demo evidence.
-- [ ] Publish verifiable holder/distribution statistics from an explorer; do not use self-reported screenshots as sole proof.
+- [ ] Publish verifiable holder/distribution statistics from an explorer; label project-reported figures clearly.
 - [ ] Document liquidity pool address, DEX pair URL, pool depth, and trading history only after independently verifying them.
 - [ ] Ensure token name, symbol, decimals, supply, mint/freeze/admin status, metadata, and contract are consistent across explorers and all project channels.
 - [ ] Prepare an application evidence pack with direct explorer, DEX, website, repository, and official social URLs.
@@ -51,21 +62,15 @@ Official guidance:
 4. Keep every public source consistent with the contract and token metadata.
 5. Do not pay intermediaries who promise guaranteed verification or listings. Use official submission forms only.
 6. Do not submit duplicate or spam applications.
+7. Do not claim Tonkeeper verification, price display, or removal of a security warning without confirmation from the relevant provider.
 
 ## Outstanding evidence needed from the project owner
 
-- The original logo PNG binary is not yet stored in this repository. `assets/FLAG-logo.svg` is a lightweight wrapper that references the confirmed external PNG; it depends on ImgBB remaining available. To make the logo fully self-hosted, commit the original binary as `assets/FLAG-logo.png`.
-- Confirmation of official website URL and any additional official social accounts.
+- Original logo PNG stored in this repository.
+- Confirmation of official website URL and official social account handles.
 - Verified details of the liquidity pool and current DEX pair, if active.
 - Confirmed supply and distribution evidence from the TON explorer.
 - Public team/representative contact details intended for project inquiries.
+- Status update from Tonkeeper on the separate security-warning review and price-display question.
 
-## TON asset registry submission preparation (2026-12-13)
-
-- [x] Prepared a draft metadata file at `ton-assets-submission/FLAG.yaml` using the public project website, Telegram link, direct PNG image URL, and the published Jetton master address.
-- [x] Added `TON_ASSETS_SUBMISSION.md` with the upstream submission steps and evidence links.
-- [ ] The draft has not yet been submitted to `tonkeeper/ton-assets`; it is not an approval or verification.
-- [ ] The original logo PNG binary is still not stored in this repository.
-- [ ] Confirm the upstream registry has no duplicate address immediately before opening a PR.
-
-Tonviewer currently identifies the contract as an active `jetton_master` and displays a max supply of 1,000,000,000 FLAG. This is an explorer snapshot, not an audit or verification approval: https://tonviewer.com/EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY
+Tonviewer explorer information is an explorer snapshot, not an audit or verification approval: https://tonviewer.com/EQAmi6gtCv1mev3j8FPsYk4rYDlJRyqgoOz869zL5I0Z9oqY
